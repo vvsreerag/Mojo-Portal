@@ -48,88 +48,93 @@ public class TinyMceEditorAdapter : IWebEditor
 		set => _editor.Text = value;
 	}
 
+	private string _scriptBaseUrl = string.Empty;
 	public string ScriptBaseUrl
 	{
-		get => field;
+		get => _scriptBaseUrl;
 		set
 		{
-			field = value;
-			_editor.BasePath = ConfigHelper.GetStringProperty("TinyMCE:BasePath", $"{field}/tiny_mce/");
+			_scriptBaseUrl = value;
+			_editor.BasePath = ConfigHelper.GetStringProperty("TinyMCE:BasePath", $"{value}/tiny_mce/");
 		}
-	} = string.Empty;
+	}
 
 	public string SiteRoot { get; set; } = string.Empty;
 	public string SkinName { get; set; } = string.Empty;
 
+	private string _editorCssUrl = string.Empty;
 	public string EditorCSSUrl
 	{
-		get => field;
+		get => _editorCssUrl;
 		set
 		{
-			field = value;
+			_editorCssUrl = value;
 
-			if (field.Length > 0)
+			if (value.Length > 0)
 			{
-				_editor.EditorAreaCSS = field;
+				_editor.EditorAreaCSS = value;
 			}
 		}
-	} = string.Empty;
+	}
 
+	private Unit _width = Unit.Percentage(98);
 	public Unit Width
 	{
-		get;
+		get => _width;
 		set
 		{
-			field = value;
-			_editor.Width = field;
+			_width = value;
+			_editor.Width = value;
 		}
-	} = Unit.Percentage(98);
+	}
 
+	private Unit _height = Unit.Pixel(350);
 	public Unit Height
 	{
-		get;
+		get => _height;
 		set
 		{
-			field = value;
-			_editor.Height = field;
-
+			_height = value;
+			_editor.Height = value;
 		}
-	} = Unit.Pixel(350);
+	}
 
+	private Direction _textDirection = Direction.LeftToRight;
 	public Direction TextDirection
 	{
-		get;
+		get => _textDirection;
 		set
 		{
-			field = value;
+			_textDirection = value;
 
 			if (value == Direction.RightToLeft)
 			{
 				_editor.TextDirection = "rtl";
 			}
-
 		}
-	} = Direction.LeftToRight;
+	}
 
+	private ToolBar _toolBar = ToolBar.AnonymousUser;
 	public ToolBar ToolBar
 	{
-		get;
+		get => _toolBar;
 		set
 		{
-			field = value;
+			_toolBar = value;
 			SetToolBar();
 		}
-	} = ToolBar.AnonymousUser;
+	}
 
+	private bool _setFocusOnStart;
 	public bool SetFocusOnStart
 	{
-		get;
+		get => _setFocusOnStart;
 		set
 		{
-			field = value;
-			_editor.AutoFocus = field;
+			_setFocusOnStart = value;
+			_editor.AutoFocus = value;
 		}
-	} = false;
+	}
 
 	public bool FullPageMode { get; set; } = false;
 	public bool UseFullyQualifiedUrlsForResources { get; set; } = false;

@@ -40,69 +40,83 @@ public class CKEditorAdapter : IWebEditor
 
 	public string SkinName { get; set; } = string.Empty;
 
+	private string _editorCssUrl = string.Empty;
 	public string EditorCSSUrl
 	{
-		get; set
+		get => _editorCssUrl;
+		set
 		{
-			field = value;
+			_editorCssUrl = value;
 			_editor.EditorCSSUrl = value;
 		}
-	} = string.Empty;
+	}
 
+	private Unit _width = Unit.Percentage(98);
 	public Unit Width
 	{
-		get; set
+		get => _width;
+		set
 		{
-			field = value;
-			_editor.Width = field;
+			_width = value;
+			_editor.Width = value;
 		}
-	} = Unit.Percentage(98);
+	}
 
+	private Unit _height = Unit.Pixel(350);
 	public Unit Height
 	{
-		get; set
+		get => _height;
+		set
 		{
-			field = value;
-			_editor.Height = field;
+			_height = value;
+			_editor.Height = value;
 		}
-	} = Unit.Pixel(350);
+	}
 
+	private Direction _textDirection = Direction.LeftToRight;
 	public Direction TextDirection
 	{
-		get; set
+		get => _textDirection;
+		set
 		{
-			field = value;
+			_textDirection = value;
 			_editor.TextDirection = value;
 		}
-	} = Direction.LeftToRight;
+	}
 
+	private ToolBar _toolBar = ToolBar.AnonymousUser;
 	public ToolBar ToolBar
 	{
-		get; set
+		get => _toolBar;
+		set
 		{
-			field = value;
+			_toolBar = value;
 			_editor.ToolBar = value;
 			SetToolBar();
 		}
-	} = ToolBar.AnonymousUser;
+	}
 
+	private bool _setFocusOnStart;
 	public bool SetFocusOnStart
 	{
-		get; set
+		get => _setFocusOnStart;
+		set
 		{
-			field = value;
-			_editor.AutoFocus = field;
+			_setFocusOnStart = value;
+			_editor.AutoFocus = value;
 		}
-	} = false;
+	}
 
+	private bool _fullPageMode;
 	public bool FullPageMode
 	{
-		get; set
+		get => _fullPageMode;
+		set
 		{
-			field = value;
+			_fullPageMode = value;
 			_editor.FullPageMode = value;
 		}
-	} = false;
+	}
 
 	public bool UseFullyQualifiedUrlsForResources { get; set; } = false;
 

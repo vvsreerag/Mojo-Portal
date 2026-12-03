@@ -13,6 +13,7 @@ public class EditorControl : Panel
 	private static readonly ILog _log = LogManager.GetLogger(typeof(EditorControl));
 
 	private const string _failsafeProviderName = "CKEditorProvider";
+	private string _providerName = "CKEditorProvider";
 
 	#endregion
 
@@ -33,7 +34,7 @@ public class EditorControl : Panel
 	/// </summary>
 	public string ProviderName
 	{
-		get { return field; }
+		get { return _providerName; }
 		set
 		{
 			if (HttpContext.Current is null)
@@ -43,14 +44,14 @@ public class EditorControl : Panel
 
 			if (Site is not { DesignMode: true })
 			{
-				if (value != field || Provider is null)
+				if (value != _providerName || Provider is null)
 				{
-					field = value;
+					_providerName = value;
 					SetupProvider();
 				}
 			}
 		}
-	} = "CKEditorProvider";
+	}
 
 	public EditorProvider Provider { get; private set; } = null;
 
